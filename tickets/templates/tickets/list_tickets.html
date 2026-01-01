@@ -1,0 +1,14 @@
+{% extends 'tickets/base.html' %}
+{% block content %}
+  <h2>تیکت‌های من</h2>
+  <a href="{% url 'create_ticket' %}">ارسال تیکت جدید</a>
+  <ul>
+    {% for ticket in tickets %}
+      <li>
+        <a href="{% url 'ticket_detail' ticket.id %}">{{ ticket.subject }}</a> - {{ ticket.status }}
+      </li>
+    {% empty %}
+      <li>هیچ تیکتی ندارید.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

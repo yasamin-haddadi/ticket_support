@@ -1,0 +1,15 @@
+{% extends 'tickets/base.html' %}
+{% block content %}
+  <h2>{{ ticket.subject }}</h2>
+  <p>{{ ticket.message }}</p>
+  <p><strong>وضعیت:</strong> {{ ticket.get_status_display }}</p>
+  <h3>پاسخ‌ها:</h3>
+  <ul>
+    {% for response in ticket.responses.all %}
+      <li><strong>{{ response.user.username }}:</strong> {{ response.message }}</li>
+    {% empty %}
+      <li>هنوز پاسخی وجود ندارد.</li>
+    {% endfor %}
+    <a href="{% url 'reply_ticket' ticket.id %}">ارسال پاسخ</a>
+  </ul>
+{% endblock %}
